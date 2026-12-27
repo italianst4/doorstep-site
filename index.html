@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doorstep: your DoorDash order in the Mac menu bar</title>
+<meta name="description" content="Doorstep is an unofficial Mac menu bar app that shows when your DoorDash order will arrive.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="desktop" data-stage="picked_up">
+  <div class="menubar" aria-hidden="true">
+    <span class="app-name">Doorstep</span>
+    <span class="status">
+      <img class="label" src="images/label-picked_up.png" alt="">
+      <span class="clock">6:31 PM</span>
+    </span>
+  </div>
+
+  <div class="stage">
+    <div class="pitch">
+      <h1>Know when dinner’s at the door.</h1>
+      <p>Doorstep puts your DoorDash order’s arrival time in the Mac menu bar, so you can close the tab and get on with your evening.</p>
+      <fieldset class="steps">
+        <legend>Follow an order</legend>
+        <label><input type="radio" name="stage" value="placed"><span>Placed</span></label>
+        <label><input type="radio" name="stage" value="store_confirmed"><span>Being prepared</span></label>
+        <label><input type="radio" name="stage" value="picked_up" checked><span>On the way</span></label>
+        <label><input type="radio" name="stage" value="dasher_nearby"><span>Nearby</span></label>
+        <label><input type="radio" name="stage" value="completed"><span>Delivered</span></label>
+      </fieldset>
+    </div>
+    <img class="panel" src="images/panel-picked_up.png" width="320" height="170"
+         alt="Doorstep’s dropdown for a demo order: on the way, 11 minutes left.">
+  </div>
+
+  <svg class="porch" viewBox="0 0 620 420" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle class="glow" cx="432" cy="130" r="210" fill="url(#glow)"/>
+    <!-- door -->
+    <rect x="196" y="36" width="176" height="336" rx="6" fill="#e9efe9"/>
+    <rect x="210" y="50" width="148" height="322" fill="#d99a2b"/>
+    <g fill="#c28520">
+      <rect x="226" y="68" width="52" height="96" rx="3"/><rect x="290" y="68" width="52" height="96" rx="3"/>
+      <rect x="226" y="180" width="52" height="150" rx="3"/><rect x="290" y="180" width="52" height="150" rx="3"/>
+    </g>
+    <circle cx="346" cy="212" r="6" fill="#12302c"/>
+    <!-- lamp -->
+    <path d="M414 96h36l8 52h-52z" fill="#12302c"/><path class="bulb" d="M420 104h24l5 38h-34z"/>
+    <path d="M410 90h44l-10-14h-24z" fill="#12302c"/>
+    <!-- step -->
+    <rect x="150" y="372" width="330" height="20" fill="#c9d1cb"/><rect x="0" y="392" width="620" height="28" fill="#9fada6"/>
+    <!-- the order -->
+    <g class="bag">
+      <path d="M392 304h62v68h-62z" fill="#f4f1e8"/><path d="M392 304l8-10h62l-8 10z" fill="#d9d4c5"/><path d="M454 304l8-10v68l-8 10z" fill="#c8c2b1"/>
+      <path d="M410 304v-8c0-14 26-14 26 0v8" fill="none" stroke="#8c8674" stroke-width="3"/>
+      <rect x="408" y="326" width="30" height="20" rx="2" fill="#fff"/><path d="M413 333h20M413 339h13" stroke="#b9b3a2" stroke-width="2"/>
+    </g>
+  </svg>
+</header>
+
+<main>
+  <section>
+    <h2>What you see</h2>
+    <dl class="rows">
+      <div><dt>In the menu bar</dt><dd>The minutes left, or the arrival time when it’s further off. If you have more than one order, the soonest comes first.</dd></div>
+      <div><dt>In the dropdown</dt><dd>The store, the current stage, the arrival time and what you ordered, plus the reason if it’s delayed or cancelled.</dd></div>
+      <div><dt>As a notification</dt><dd>When your order is on the way, nearby, ready for pickup or delivered, and if something needs your attention.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <p>Doorstep reads your orders through <a href="https://github.com/doordash-oss/doordash-cli">dd-cli</a>, DoorDash’s own command-line tool. It can only look: it never places, changes or cancels an order. You sign in on DoorDash’s page in your browser, so Doorstep never sees your password, and it doesn’t save your order data.</p>
+    <p>It checks every five minutes when nothing is on order, every minute while one is, and every 30 seconds once your Dasher is nearby.</p>
+  </section>
+
+  <section>
+    <h2>Before you get hungry</h2>
+    <ul>
+      <li>Doorstep has only run on demo orders so far. Tracking a real one is waiting on DoorDash’s approval.</li>
+      <li>Doorstep is a personal project and isn’t available to download. DoorDash’s terms limit dd-cli to personal use.</li>
+      <li>dd-cli needs an account DoorDash has approved from its waitlist, and a Mac with Apple Silicon.</li>
+      <li>There’s no map or Dasher name, because dd-cli doesn’t provide them.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Doorstep is unofficial. It isn’t affiliated with or endorsed by DoorDash. The order shown is a demo.</p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
