@@ -10,14 +10,14 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 var(--body); }
-h1, h2, p, dl, dd, ul { margin: 0; }
+h1, h2, p, dl, dd, ul, ol { margin: 0; }
 h1, h2 { font-family: var(--display); line-height: 1.08; text-wrap: balance; }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
 /* The hero is a Mac desktop, with a front porch for wallpaper. */
 .desktop {
-  position: relative; overflow: hidden; color: #fff; min-height: 700px;
+  position: relative; overflow: hidden; color: #fff; min-height: 740px;
   /* Evening light over painted clapboard: each board shadows the one below it. */
   background:
     linear-gradient(100deg, rgb(8 11 16 / .5), transparent 65%),
@@ -36,7 +36,7 @@ a { color: inherit; text-underline-offset: 3px; }
   position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 40px;
   max-width: 1160px; margin: 0 auto; padding: 0 20px;
 }
-.pitch { max-width: 540px; padding-top: 88px; }
+.pitch { max-width: 540px; padding: 64px 0 56px; }
 .pitch h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); font-weight: 700; letter-spacing: -.02em; }
 .pitch p { margin-top: 22px; max-width: 44ch; font-size: 1.1875rem; color: #dfe2e6; }
 .panel {
@@ -44,7 +44,14 @@ a { color: inherit; text-underline-offset: 3px; }
   border-radius: 12px; box-shadow: 0 18px 50px rgb(0 0 0 / .4), 0 0 0 .5px rgb(0 0 0 / .3);
 }
 
-.steps { margin: 36px 0 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pitch .get { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; max-width: none; margin-top: 28px; font-size: .9375rem; }
+.button { padding: 12px 20px; border-radius: 10px; background: #fff; color: var(--ink); font-size: 1.0625rem; font-weight: 650; text-decoration: none; }
+.button:hover { background: #e4e6e9; }
+.pitch .callout { margin-top: 20px; max-width: 56ch; padding: 14px 16px; border-radius: 10px; background: rgb(12 15 19 / .72); font-size: .9375rem; line-height: 1.5; }
+.callout strong { display: block; color: #fff; }
+.callout a { color: #fff; font-weight: 600; }
+
+.steps { margin: 28px 0 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .steps legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
 .steps label { position: relative; cursor: pointer; }
 .steps input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
@@ -79,7 +86,9 @@ section p + p { margin-top: 16px; }
 dt { font-weight: 650; }
 dd, section p, li { color: var(--soft); }
 section a { color: var(--red); font-weight: 600; }
-ul { padding-left: 1.1em; }
+ul, ol { padding-left: 1.2em; }
+li strong { color: var(--ink); }
+ol + p { margin-top: 20px; }
 li + li { margin-top: 12px; }
 footer { background: var(--deep-red); color: #f6dedb; font-size: .9375rem; }
 footer p { max-width: 1160px; margin: 0 auto; padding: 28px 20px; }
@@ -87,7 +96,7 @@ footer p { max-width: 1160px; margin: 0 auto; padding: 28px 20px; }
 @media (max-width: 860px) {
   .stage { flex-direction: column-reverse; justify-content: flex-end; gap: 0; }
   .panel { align-self: flex-end; max-width: 100%; }
-  .pitch { padding-top: 40px; }
+  .pitch { padding: 40px 0 0; }
   .desktop { padding-bottom: 340px; }
   .porch { width: 440px; height: 326px; right: 50%; transform: translateX(50%); }
   section { grid-template-columns: minmax(0, 1fr); padding: 48px 0; }

@@ -23,6 +23,11 @@
     <div class="pitch">
       <h1>Know when dinner’s at the door.</h1>
       <p>Doorstep puts your DoorDash order’s arrival time in the Mac menu bar, so you can close the tab and get on with your evening.</p>
+      <p class="get">
+        <a class="button" href="https://github.com/italianst4/doorstep-site/releases/latest/download/Doorstep.zip">Download for Mac</a>
+        <span>Free, for Apple Silicon Macs on macOS 14 or later</span>
+      </p>
+      <p class="callout"><strong>You need access from DoorDash first.</strong> Doorstep can only track orders for accounts DoorDash has approved to use its command-line tool. <a href="https://forms.gle/gvCQZvu9C1EKA6aM6">Request access from DoorDash</a></p>
       <fieldset class="steps">
         <legend>Follow an order</legend>
         <label><input type="radio" name="stage" value="placed"><span>Placed</span></label>
@@ -149,12 +154,21 @@
     <p>It checks every five minutes when nothing is on order, every minute while one is, and every 30 seconds once your Dasher is nearby.</p>
   </section>
 
+  <section id="setup">
+    <h2>Set it up</h2>
+    <ol>
+      <li><strong>Request access.</strong> Fill in <a href="https://forms.gle/gvCQZvu9C1EKA6aM6">DoorDash’s waitlist form</a> and wait for approval. DoorDash decides who gets in; Doorstep can’t speed it up.</li>
+      <li><strong>Install dd-cli.</strong> Follow the steps on <a href="https://github.com/doordash-oss/doordash-cli">DoorDash’s dd-cli page</a>. Its terms limit it to personal, non-commercial use.</li>
+      <li><strong>Open Doorstep.</strong> Unzip the download and move Doorstep to Applications. Apple hasn’t checked this app, so macOS will block it the first time. If you’re comfortable with that, go to System Settings, then Privacy &amp; Security, and choose Open Anyway.</li>
+      <li><strong>Sign in.</strong> Click the door in your menu bar and choose Sign in to DoorDash.</li>
+    </ol>
+    <p>No access yet? Choose “Show a demo order” from the gear menu to try it out.</p>
+  </section>
+
   <section>
-    <h2>Before you get hungry</h2>
+    <h2>Good to know</h2>
     <ul>
-      <li>Doorstep has only run on demo orders so far. Tracking a real one is waiting on DoorDash’s approval.</li>
-      <li>Doorstep is a personal project and isn’t available to download. DoorDash’s terms limit dd-cli to personal use.</li>
-      <li>dd-cli needs an account DoorDash has approved from its waitlist, and a Mac with Apple Silicon.</li>
+      <li>This is an early version. It has only run on demo orders so far, not a real delivery.</li>
       <li>There’s no map or Dasher name, because dd-cli doesn’t provide them.</li>
     </ul>
   </section>
